@@ -6,24 +6,25 @@ All requests to our API require authentication. This guide explains how to obtai
 
 To use our API, you'll need to generate an API key from the Producer Flow user interface:
 
-1. Navigate to the settings section and select "API keys"
+1.  Navigate to the settings section and select "API keys"
 
-   ![API Keys Section](/img/getting-api-key/getting-api-key-01.png)
+    ![API Keys Section](/img/getting-api-key/getting-api-key-01.png)
 
-2. Click the "Generate new API key" button
+2.  Click the "Generate new API key" button
 
-   ![API Keys Management](/img/getting-api-key/getting-api-key-02.png)
+    ![API Keys Management](/img/getting-api-key/getting-api-key-02.png)
 
-3. Fill out the form:
-   - Provide a name for your API key
-   - Add an optional description
-   - Select an expiration time (or use the default)
+3.  Fill out the form:
 
-   ![Generate API Key Form](/img/getting-api-key/getting-api-key-03.png)
+    *   Provide a name for your API key
+    *   Add an optional description
+    *   Select an expiration time (or use the default)
 
-4. Click "Generate new API key" and securely store the generated key
+    ![Generate API Key Form](/img/getting-api-key/getting-api-key-03.png)
 
-   > **Important**: The API key will only be displayed once. Make sure to copy and store it securely.
+4.  Click "Generate new API key" and securely store the generated key
+
+    > **Important**: The API key will only be displayed once. Make sure to copy and store it securely.
 
 ## Using API Keys in Go
 
@@ -192,8 +193,8 @@ async function fetchProducer(producerId: string) {
 
 When working with API keys, follow these best practices:
 
-1. **Store securely**: Never hardcode API keys in your source code or commit them to version control
-2. **Use environment variables**: Store API keys in environment variables or secure credential stores
-3. **Implement key rotation**: Regularly rotate your API keys, especially for production environments
-4. **Set appropriate expirations**: Choose expiration times that balance security and convenience
-5. **Use least privilege**: Generate keys with only the permissions needed for your application
+1.  **Store securely**: Never hardcode API keys in your source code or commit them to version control
+2.  **Use environment variables**: Store API keys in environment variables or secure credential stores
+3.  **Implement key rotation**: Regularly rotate your API keys, especially for production environments
+4.  **Set appropriate expirations**: Choose expiration times that balance security and convenience
+5.  **Use least privilege**: Generate keys with only the permissions needed for your application

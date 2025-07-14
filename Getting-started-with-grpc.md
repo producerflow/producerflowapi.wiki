@@ -18,9 +18,9 @@ Connect is focused on essential features, built on top of time-tested HTTP libra
 
 Connect servers and clients support three protocols:
 
-- **gRPC**: Full support for the gRPC protocol including streaming, trailers, and error details
-- **gRPC-Web**: Direct support for the gRPC-Web protocol without requiring a translating proxy
-- **Connect's own protocol**: A straightforward HTTP-based protocol that works over HTTP/1.1, HTTP/2, and HTTP/3
+*   **gRPC**: Full support for the gRPC protocol including streaming, trailers, and error details
+*   **gRPC-Web**: Direct support for the gRPC-Web protocol without requiring a translating proxy
+*   **Connect's own protocol**: A straightforward HTTP-based protocol that works over HTTP/1.1, HTTP/2, and HTTP/3
 
 By default, Connect servers support all three protocols. Clients default to using the Connect protocol but can switch to gRPC or gRPC-Web with a configuration toggle.
 
@@ -30,10 +30,10 @@ The recommended way to access our API is through generated SDKs. We generate SDK
 
 Using these SDKs provides several benefits:
 
-- Natively integrate across backend, frontend, and mobile clients
-- Consume SDKs without worrying about Protobuf environment, compiler, or plugins
-- Use versioned, stable releases published to standard package registries
-- Access strongly-typed client interfaces generated from our API definitions
+*   Natively integrate across backend, frontend, and mobile clients
+*   Consume SDKs without worrying about Protobuf environment, compiler, or plugins
+*   Use versioned, stable releases published to standard package registries
+*   Access strongly-typed client interfaces generated from our API definitions
 
 ## Go SDK
 
