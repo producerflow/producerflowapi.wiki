@@ -653,7 +653,8 @@ EOInfo contains Errors & Omissions insurance information
 | ----- | ---- | ----- | ----------- |
 | carrier | [string](#string) |  | Insurance carrier providing the E\&O coverage |
 | expiration\_date | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | Date when the E\&O coverage will expire |
-| coverage\_amount | [string](#string) |  | Amount of coverage provided by the E\&O policy |
+| coverage\_amount | [string](#string) |  | Amount of coverage provided by the E\&O policy (aggregate limit) |
+| per\_occurrence | [string](#string) |  | Per occurrence limit for the E\&O policy |
 
 <a name="producerflow-producer-v1-Agency-IvansAccount"></a>
 
@@ -1013,8 +1014,9 @@ EOInfo contains Errors & Omissions insurance information
 | ----- | ---- | ----- | ----------- |
 | carrier | [string](#string) |  | Insurance carrier providing the E\&O coverage |
 | expiration\_date | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | Date when the E\&O coverage will expire |
-| coverage\_amount | [string](#string) |  | Amount of coverage provided by the E\&O policy |
+| coverage\_amount | [string](#string) |  | Amount of coverage provided by the E\&O policy (aggregate limit) |
 | effective\_date | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | Date when the E\&O coverage will become effective |
+| per\_occurrence | [string](#string) |  | Per occurrence limit for the E\&O policy |
 
 <a name="producerflow-producer-v1-NewAgencyRequest-Agency-PointOfContact"></a>
 
