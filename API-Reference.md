@@ -484,6 +484,7 @@ Processing status of the appointment.
 | PROCESSING\_STATUS\_TERMINATED | 3 |  |
 | PROCESSING\_STATUS\_REJECTED | 4 |  |
 | PROCESSING\_STATUS\_MISSING\_LICENSE | 5 |  |
+| PROCESSING\_STATUS\_TERMINATION\_REQUESTED | 6 |  |
 
 <a name="producerflow-appointment-v1-TerminationReason"></a>
 
