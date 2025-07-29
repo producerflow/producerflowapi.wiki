@@ -1262,8 +1262,11 @@ Internal ID of the producer.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| id | [string](#string) |  | The full name of the producer. |
-| name | [string](#string) |  |  |
+| id | [string](#string) |  |  |
+| name | [string](#string) |  | **Deprecated.** The full name of the producer. This field is deprecated. Use first\_name and last\_name instead. |
+| first\_name | [string](#string) |  | First name of the producer. |
+| middle\_name | [string](#string) |  | Middle name of the producer. |
+| last\_name | [string](#string) |  | Last name of the producer. |
 | email | [string](#string) |  | The email address of the producer. Used for communication and must be unique within the tenant. Must be a valid email format. |
 | npn | [string](#string) |  | The National Producer Number (NPN) of the producer. This is used to retrieve license information from the NIPR API. Must be non-empty. |
 | pdb\_alerts\_sync\_enabled | [bool](#bool) |  | Indicates whether the producer is enabled to be synchronized with NIPR API. When true, the system will regularly check for updates from NIPR. |
