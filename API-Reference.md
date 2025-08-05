@@ -7,6 +7,8 @@
 *   [producerflow/appointment/v1/appointment.proto](#producerflow_appointment_v1_appointment-proto)
     *   [Appointment](#producerflow-appointment-v1-Appointment)
 
+    *   [AppointmentOperationalStatus](#producerflow-appointment-v1-AppointmentOperationalStatus)
+
     *   [Carrier](#producerflow-appointment-v1-Carrier)
 
     *   [GetAppointableCarriersRequest](#producerflow-appointment-v1-GetAppointableCarriersRequest)
@@ -49,7 +51,11 @@
 
     *   [AppointmentType](#producerflow-appointment-v1-AppointmentType)
 
+    *   [OperationalStatus](#producerflow-appointment-v1-OperationalStatus)
+
     *   [ProcessingStatus](#producerflow-appointment-v1-ProcessingStatus)
+
+    *   [RiskReason](#producerflow-appointment-v1-RiskReason)
 
     *   [TerminationReason](#producerflow-appointment-v1-TerminationReason)
 
@@ -268,6 +274,21 @@ Represents an appointment for a license.
 | effective\_date | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | Timestamp of the last update to the appointment. |
 | termination\_date | [google.protobuf.Timestamp](#google-protobuf-Timestamp) | optional | Timestamp of the termination of the appointment. |
 | updated\_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | Timestamp of the last update to the appointment. |
+| operational\_status | [AppointmentOperationalStatus](#producerflow-appointment-v1-AppointmentOperationalStatus) |  | Operational status information for the appointment. This field provides insight into the current operational health and any risk factors that may affect the appointment. |
+
+<a name="producerflow-appointment-v1-AppointmentOperationalStatus"></a>
+
+### AppointmentOperationalStatus
+
+AppointmentOperationalStatus contains operational status information for an appointment.
+This message provides detailed information about the current operational state
+and any risk factors that may affect the appointment's continued validity.
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| status | [OperationalStatus](#producerflow-appointment-v1-OperationalStatus) |  | The current operational status of the appointment. |
+| risk\_reasons | [RiskReason](#producerflow-appointment-v1-RiskReason) | repeated | Specific reason(s) why the appointment is at risk, if applicable. This field is only populated when status is AT\_RISK. |
+| last\_updated | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | Timestamp when the operational status was last updated. This helps track when status changes occurred. |
 
 <a name="producerflow-appointment-v1-Carrier"></a>
 
@@ -470,6 +491,19 @@ Type of appointment.
 | APPOINTMENT\_TYPE\_UP\_FRONT | 2 |  |
 | APPOINTMENT\_TYPE\_JUST\_IN\_TIME | 3 |  |
 
+<a name="producerflow-appointment-v1-OperationalStatus"></a>
+
+### OperationalStatus
+
+OperationalStatus represents the current operational status of an appointment.
+This indicates whether the appointment is actively functioning or at risk of termination.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| OPERATIONAL\_STATUS\_UNSPECIFIED | 0 |  |
+| OPERATIONAL\_STATUS\_ACTIVE | 1 | Appointment is actively functioning and meeting all requirements. |
+| OPERATIONAL\_STATUS\_AT\_RISK | 2 | Appointment is at risk of termination due to various factors. |
+
 <a name="producerflow-appointment-v1-ProcessingStatus"></a>
 
 ### ProcessingStatus
@@ -485,6 +519,23 @@ Processing status of the appointment.
 | PROCESSING\_STATUS\_REJECTED | 4 |  |
 | PROCESSING\_STATUS\_MISSING\_LICENSE | 5 |  |
 | PROCESSING\_STATUS\_TERMINATION\_REQUESTED | 6 |  |
+
+<a name="producerflow-appointment-v1-RiskReason"></a>
+
+### RiskReason
+
+RiskReason represents the specific reason why an appointment is considered at risk.
+These reasons correspond to business rules and compliance requirements that may
+trigger operational status changes.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| RISK\_REASON\_UNSPECIFIED | 0 |  |
+| RISK\_REASON\_LICENSE\_INACTIVE | 1 | License is inactive (License Active = false). |
+| RISK\_REASON\_LICENSE\_EXPIRED | 2 | License has expired (License ExpirationDate < current date). |
+| RISK\_REASON\_EO\_NOT\_FOUND | 3 | No E\&O coverage exists for agency. |
+| RISK\_REASON\_EO\_INACTIVE | 4 | E\&O Status is not "Active". |
+| RISK\_REASON\_EO\_EXPIRED | 5 | E\&O coverage has expired (E\&O ExpirationDate < current date). |
 
 <a name="producerflow-appointment-v1-TerminationReason"></a>
 
