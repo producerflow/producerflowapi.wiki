@@ -1656,6 +1656,7 @@ Only one entity type can be specified.
 | producer\_id | [string](#string) |  | The UUID of the producer to set an external ID for. |
 | agency\_id | [string](#string) |  | The UUID of the agency to set an external ID for. |
 | contact\_id | [string](#string) |  | The UUID of the contact to set an external ID for. |
+| organization\_id | [string](#string) |  | The UUID of the organization to set an external ID for. |
 | tenant\_id | [string](#string) |  | The external tenant identifier to associate with the entity. Required and must be non-empty. |
 
 <a name="producerflow-producer-v1-SetExternalIDResponse"></a>
