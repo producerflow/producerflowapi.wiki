@@ -89,6 +89,10 @@
 
     *   [ApproveProducerResponse](#producerflow-producer-v1-ApproveProducerResponse)
 
+    *   [AssignProducerToLocationsRequest](#producerflow-producer-v1-AssignProducerToLocationsRequest)
+
+    *   [AssignProducerToLocationsResponse](#producerflow-producer-v1-AssignProducerToLocationsResponse)
+
     *   [CreateAgencyOnboardingURLRequest](#producerflow-producer-v1-CreateAgencyOnboardingURLRequest)
 
     *   [CreateAgencyOnboardingURLRequest.Agency](#producerflow-producer-v1-CreateAgencyOnboardingURLRequest-Agency)
@@ -829,6 +833,27 @@ ApproveProducerRequest requests approval for a producer in the onboarding proces
 ### ApproveProducerResponse
 
 ApproveProducerResponse is the empty response returned after successfully approving a producer.
+
+<a name="producerflow-producer-v1-AssignProducerToLocationsRequest"></a>
+
+### AssignProducerToLocationsRequest
+
+AssignProducerToLocationsRequest assigns locations to a producer.
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| producer\_id | [string](#string) |  | Required. Producer ID to assign locations to. |
+| location\_ids | [string](#string) | repeated | Required. Location IDs to assign (1-100 items). These locations must belong to the same agency as the producer. |
+
+<a name="producerflow-producer-v1-AssignProducerToLocationsResponse"></a>
+
+### AssignProducerToLocationsResponse
+
+AssignProducerToLocationsResponse contains the assigned location IDs.
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| assigned\_location\_ids | [string](#string) | repeated | IDs of successfully assigned locations. |
 
 <a name="producerflow-producer-v1-CreateAgencyOnboardingURLRequest"></a>
 
@@ -1979,6 +2004,9 @@ Locations that don't exist will be silently ignored. Returns the IDs of successf
 | ListAgencyLocations | [ListAgencyLocationsRequest](#producerflow-producer-v1-ListAgencyLocationsRequest) | [ListAgencyLocationsResponse](#producerflow-producer-v1-ListAgencyLocationsResponse) | ListAgencyLocations retrieves all locations associated with an agency.
 
 Returns errors in the following cases: - UNAUTHENTICATED: if the API key is invalid or missing. - INVALID\_ARGUMENT: if the agency\_id is empty. - NOT\_FOUND: if the agency doesn't exist. |
+| AssignProducerToLocations | [AssignProducerToLocationsRequest](#producerflow-producer-v1-AssignProducerToLocationsRequest) | [AssignProducerToLocationsResponse](#producerflow-producer-v1-AssignProducerToLocationsResponse) | AssignProducerToLocations assigns one or more locations to a producer. The locations must belong to the same agency as the producer.
+
+Error cases: - UNAUTHENTICATED: Invalid or missing API key - INVALID\_ARGUMENT: Empty producer\_id or no location\_ids - NOT\_FOUND: Producer or locations don't exist - PERMISSION\_DENIED: Locations don't belong to the producer's agency |
 
 ## Scalar Value Types
 
