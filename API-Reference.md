@@ -245,6 +245,10 @@
 
     *   [SyncProducerWithNIPRResponse](#producerflow-producer-v1-SyncProducerWithNIPRResponse)
 
+    *   [UnassignProducerFromLocationsRequest](#producerflow-producer-v1-UnassignProducerFromLocationsRequest)
+
+    *   [UnassignProducerFromLocationsResponse](#producerflow-producer-v1-UnassignProducerFromLocationsResponse)
+
     *   [UpdateProducerRequest](#producerflow-producer-v1-UpdateProducerRequest)
 
     *   [UpdateProducerRequest.Producer](#producerflow-producer-v1-UpdateProducerRequest-Producer)
@@ -1781,6 +1785,27 @@ SyncProducerWithNIPRRequest is used to synchronize a producer's data with the NI
 
 SyncProducerWithNIPRResponse is the empty response returned after successfully synchronizing a producer's data with the NIPR API.
 
+<a name="producerflow-producer-v1-UnassignProducerFromLocationsRequest"></a>
+
+### UnassignProducerFromLocationsRequest
+
+UnassignProducerFromLocationsRequest removes location assignments from a producer.
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| producer\_id | [string](#string) |  | Required. Producer ID to unassign locations from. |
+| location\_ids | [string](#string) | repeated | Required. Location IDs to unassign (1-100 items). |
+
+<a name="producerflow-producer-v1-UnassignProducerFromLocationsResponse"></a>
+
+### UnassignProducerFromLocationsResponse
+
+UnassignProducerFromLocationsResponse contains the unassigned location IDs.
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| unassigned\_location\_ids | [string](#string) | repeated | IDs of successfully unassigned locations. |
+
 <a name="producerflow-producer-v1-UpdateProducerRequest"></a>
 
 ### UpdateProducerRequest
@@ -2007,6 +2032,9 @@ Returns errors in the following cases: - UNAUTHENTICATED: if the API key is inva
 | AssignProducerToLocations | [AssignProducerToLocationsRequest](#producerflow-producer-v1-AssignProducerToLocationsRequest) | [AssignProducerToLocationsResponse](#producerflow-producer-v1-AssignProducerToLocationsResponse) | AssignProducerToLocations assigns one or more locations to a producer. The locations must belong to the same agency as the producer.
 
 Error cases: - UNAUTHENTICATED: Invalid or missing API key - INVALID\_ARGUMENT: Empty producer\_id or no location\_ids - NOT\_FOUND: Producer or locations don't exist - PERMISSION\_DENIED: Locations don't belong to the producer's agency |
+| UnassignProducerFromLocations | [UnassignProducerFromLocationsRequest](#producerflow-producer-v1-UnassignProducerFromLocationsRequest) | [UnassignProducerFromLocationsResponse](#producerflow-producer-v1-UnassignProducerFromLocationsResponse) | UnassignProducerFromLocations removes one or more location assignments from a producer. The locations must belong to the same agency as the producer.
+
+Error cases: - UNAUTHENTICATED: Invalid or missing API key - INVALID\_ARGUMENT: Empty producer\_id or no location\_ids - NOT\_FOUND: Producer doesn't exist |
 
 ## Scalar Value Types
 
