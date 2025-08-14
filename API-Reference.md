@@ -1196,6 +1196,7 @@ Agency contains all information about the agency to be created
 | physical\_address | [Address](#producerflow-producer-v1-Address) |  | PhysicalAddress represents the physical address of the agency. |
 | invoicing\_address | [Address](#producerflow-producer-v1-Address) |  | InvoicingAddress represents the invoicing address of the agency. |
 | tenant\_agency\_id | [string](#string) |  | TenantAgencyID represents the ID of the agency in the tenant. This is used to link the agency to the tenant. |
+| locations | [LocationInput](#producerflow-producer-v1-LocationInput) | repeated | Optional field that allows specifying multiple locations during agency creation. |
 
 <a name="producerflow-producer-v1-NewAgencyRequest-Agency-BankAccount"></a>
 
@@ -1290,6 +1291,7 @@ NewAgencyResponse contains the IDs of created resources after a successful agenc
 | agency\_id | [string](#string) |  | Unique identifier for the created agency |
 | producer\_ids | [string](#string) | repeated | List of unique identifiers for any producers created with the agency |
 | principal\_id | [string](#string) |  | Unique identifier for the principal producer |
+| location\_ids | [string](#string) | repeated | IDs of the locations created for the agency (if any were provided in the request) |
 
 <a name="producerflow-producer-v1-NewContact"></a>
 
