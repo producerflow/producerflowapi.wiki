@@ -1168,6 +1168,7 @@ NewAgencyRequest contains complete information for creating a new agency
 | ----- | ---- | ----- | ----------- |
 | agency | [NewAgencyRequest.Agency](#producerflow-producer-v1-NewAgencyRequest-Agency) |  |  |
 | auto\_approve | [bool](#bool) |  | **Deprecated.** Determines if the agency should be auto approved. |
+| sync\_with\_nipr | [bool](#bool) | optional | Optional. Overrides the tenant's default NIPR sync setting during onboarding. Most tenants have this enabled by default, so it usually doesn't need to be set. If specified, this value takes precedence over the tenant's default behavior. |
 
 <a name="producerflow-producer-v1-NewAgencyRequest-Agency"></a>
 
@@ -1408,6 +1409,7 @@ This will trigger a call to the NIPR API to retrieve license information of the 
 | ----- | ---- | ----- | ----------- |
 | agency\_id | [string](#string) |  | The UUID of the agency to associate the producer with. Must be a valid UUID format. |
 | producer | [NewProducer](#producerflow-producer-v1-NewProducer) |  | Information about the producer to create. This field is required. |
+| sync\_with\_nipr | [bool](#bool) | optional | Optional. Overrides the tenant's default NIPR sync setting during onboarding. Most tenants have this enabled by default, so it usually doesn't need to be set. If specified, this value takes precedence over the tenant's default behavior. |
 
 <a name="producerflow-producer-v1-NewProducerResponse"></a>
 
@@ -1430,6 +1432,7 @@ All producers will be associated with the specified agency.
 | ----- | ---- | ----- | ----------- |
 | agency\_id | [string](#string) |  | The UUID of the agency to associate the producers with. Must be a valid UUID format. |
 | producers | [NewProducer](#producerflow-producer-v1-NewProducer) | repeated | List of producers to create. This field is required and must contain at least one producer. |
+| sync\_with\_nipr | [bool](#bool) | optional | Optional. Overrides the tenant's default NIPR sync setting during onboarding. Most tenants have this enabled by default, so it usually doesn't need to be set. If specified, this value takes precedence over the tenant's default behavior. |
 
 <a name="producerflow-producer-v1-NewProducersResponse"></a>
 
