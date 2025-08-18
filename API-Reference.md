@@ -99,8 +99,6 @@
 
     *   [Agency.NIPR.RegulatoryInfo.RegulatoryAction](#producerflow-producer-v1-Agency-NIPR-RegulatoryInfo-RegulatoryAction)
 
-    *   [Agency.NIPR.RegulatoryInfo.RegulatoryActionsByStateEntry](#producerflow-producer-v1-Agency-NIPR-RegulatoryInfo-RegulatoryActionsByStateEntry)
-
     *   [Agency.Principal](#producerflow-producer-v1-Agency-Principal)
 
     *   [ApproveProducerRequest](#producerflow-producer-v1-ApproveProducerRequest)
@@ -938,9 +936,7 @@ including any regulatory actions.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| regulatory\_actions\_by\_state | [Agency.NIPR.RegulatoryInfo.RegulatoryActionsByStateEntry](#producerflow-producer-v1-Agency-NIPR-RegulatoryInfo-RegulatoryActionsByStateEntry) | repeated | Map of regulatory actions by state. The key is the state code, and the value is the regulatory action. |
-| clearance\_certification\_info | [string](#string) |  | Clearance certification information. |
-| nasd\_exam\_details | [string](#string) |  | Details about NASD/FINRA examinations. |
+| regulatory\_actions | [Agency.NIPR.RegulatoryInfo.RegulatoryAction](#producerflow-producer-v1-Agency-NIPR-RegulatoryInfo-RegulatoryAction) | repeated | List of regulatory actions across different states. Each regulatory action includes the state code where it applies. |
 
 <a name="producerflow-producer-v1-Agency-NIPR-RegulatoryInfo-RegulatoryAction"></a>
 
@@ -951,7 +947,7 @@ RegulatoryAction represents a regulatory action.
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | action\_id | [string](#string) |  | Unique identifier for the regulatory action. |
-| origin\_of\_action | [string](#string) |  | The regulatory body that originated the action. Typically a state insurance department or FINRA. |
+| state\_code | [string](#string) |  | The state code where this regulatory action applies. |
 | reason\_for\_action | [string](#string) |  | The reason why the regulatory action was taken. |
 | disposition | [string](#string) |  | The outcome or resolution of the regulatory action. |
 | date\_of\_action | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | The date when the regulatory action was taken. |
@@ -960,15 +956,6 @@ RegulatoryAction represents a regulatory action.
 | file\_ref | [string](#string) |  | Reference number for the regulatory action file. |
 | penalty\_fine\_forfeiture | [string](#string) |  | Any financial penalties associated with the regulatory action. |
 | length\_of\_order | [string](#string) |  | Duration of any orders associated with the regulatory action. |
-
-<a name="producerflow-producer-v1-Agency-NIPR-RegulatoryInfo-RegulatoryActionsByStateEntry"></a>
-
-### Agency.NIPR.RegulatoryInfo.RegulatoryActionsByStateEntry
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| key | [string](#string) |  |  |
-| value | [Agency.NIPR.RegulatoryInfo.RegulatoryAction](#producerflow-producer-v1-Agency-NIPR-RegulatoryInfo-RegulatoryAction) |  |  |
 
 <a name="producerflow-producer-v1-Agency-Principal"></a>
 
