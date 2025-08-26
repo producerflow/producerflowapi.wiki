@@ -327,6 +327,7 @@ Represents an appointment for a license.
 | termination\_date | [google.protobuf.Timestamp](#google-protobuf-Timestamp) | optional | Timestamp of the termination of the appointment. |
 | updated\_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | Timestamp of the last update to the appointment. |
 | operational\_status | [AppointmentOperationalStatus](#producerflow-appointment-v1-AppointmentOperationalStatus) |  | Operational status information for the appointment. This field provides insight into the current operational health and any risk factors that may affect the appointment. |
+| cocode | [string](#string) |  | The NAIC cocode of the carrier. |
 
 <a name="producerflow-appointment-v1-AppointmentOperationalStatus"></a>
 
@@ -354,6 +355,8 @@ Represents a carrier that is available to be appointed.
 | name | [string](#string) |  | The name of the carrier. |
 | npn | [string](#string) |  | The NPN of the carrier. |
 | fein | [string](#string) |  | The state of the carrier. |
+| cocode | [string](#string) |  | The NAIC cocode of the carrier. |
+| has\_nipr\_integration | [bool](#bool) |  | Indicates whether this carrier has NIPR integration enabled. Capacity carriers (carriers without NIPR integration) process appointments and terminations automatically without going through NIPR. |
 
 <a name="producerflow-appointment-v1-GetAppointableCarriersRequest"></a>
 
@@ -433,6 +436,7 @@ Request to get termination fees.
 | agency\_id | [string](#string) |  |  |
 | state | [string](#string) |  | The two-letter state code of the license. |
 | license\_class | [string](#string) |  | The license class. |
+| is\_registry\_state | [bool](#bool) |  | Indicates whether this license is in a registry state. Licenses in registry states and capacity carriers are processed automatically without going through NIPR. |
 
 <a name="producerflow-appointment-v1-ListAppointmentsRequest"></a>
 
@@ -508,8 +512,8 @@ Request to create a new appointment.
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | appointment\_id | [string](#string) |  | The ID of the created appointment. |
-| processing\_status | [ProcessingStatus](#producerflow-appointment-v1-ProcessingStatus) |  | Processing status of the appointment request. |
-| not\_eligible\_reasons | [string](#string) | repeated | If the appointment was rejected or ineligible, these reasons explain why. |
+| processing\_status | [ProcessingStatus](#producerflow-appointment-v1-ProcessingStatus) |  | Processing status of the appointment request. For NIPR-integrated carriers: IN\_PROGRESS if accepted, REJECTED if rejected For registry states or non-NIPR carriers: APPOINTED if successful |
+| not\_eligible\_reasons | [string](#string) | repeated | If the appointment was rejected or ineligible, these reasons explain why. Only populated when processing\_status is REJECTED. |
 
 <a name="producerflow-appointment-v1-TerminateAppointmentRequest"></a>
 
@@ -528,7 +532,11 @@ Request to terminate an appointment.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| success | [bool](#bool) |  | Indicates whether the termination request was successfully submitted to NIPR. This does not indicate that the appointment has been terminated, only that the request has been accepted for processing. The actual termination will be processed asynchronously by NIPR, and you will be notified via webhook when the process completes. |
+| success | [bool](#bool) |  | Indicates whether the termination request was successfully processed.
+
+For NIPR-integrated carriers: Indicates whether the termination request was successfully submitted to NIPR. This does not indicate that the appointment has been terminated, only that the request has been accepted for processing. The actual termination will be processed asynchronously by NIPR, and you will be notified via webhook when the process completes.
+
+For registry states or non-NIPR carriers: Indicates whether the termination was successfully completed immediately. |
 
 <a name="producerflow-appointment-v1-AppointmentType"></a>
 
@@ -636,6 +644,12 @@ When the appointment is finally processed by NIPR, ProducerFlow will notify via 
 the final result. Also, any call from this point on to ListAppointments or GetAppointment will
 also return the final result.
 
+IMPORTANT: Appointments in registry states or with capacity carriers (carriers that do not have NIPR integration)
+are processed automatically without going through NIPR. In these cases:
+
+*   RequestAppointment will immediately return APPOINTED status
+*   TerminateAppointment will immediately return TERMINATED status
+
 Any call to this service must be authenticated using an API key in the request headers. The API key
 can be found in the ProducerFlow API key section of the ProducerFlow UI and it identifies the tenant
 that is making the request.
@@ -650,14 +664,22 @@ that is making the request.
 | ListEligibleLicenses | [ListEligibleLicensesRequest](#producerflow-appointment-v1-ListEligibleLicensesRequest) | [ListEligibleLicensesResponse](#producerflow-appointment-v1-ListEligibleLicensesResponse) | Returns a list of licenses that are eligible to be appointed. |
 | RequestAppointment | [RequestAppointmentRequest](#producerflow-appointment-v1-RequestAppointmentRequest) | [RequestAppointmentResponse](#producerflow-appointment-v1-RequestAppointmentResponse) | Requests a new appointment for a license that is eligible to be appointed. The simpler way to do this is to call ListEligibleLicenses to get a list of licenses that are eligible to be appointed. Then, call RequestAppointment for the licenses in the list that you want to appoint.
 
-If the request is accepted by NIPR, the appointment will have IN\_PROGRESS processing status. If rejected, it will have REJECTED status and reasons will be provided in not\_eligible\_reasons. |
+Processing behavior varies based on the license state and carrier NIPR integration:
+
+For NIPR-integrated carriers in non-registry states: - If the request is accepted by NIPR, the appointment will have IN\_PROGRESS processing status - If rejected, it will have REJECTED status and reasons will be provided in not\_eligible\_reasons - Final result will be delivered via webhook when NIPR completes processing
+
+For registry states or capacity carriers (carriers without NIPR integration): - The appointment is processed automatically and immediately - Returns APPOINTED status immediately upon successful processing |
 | TerminateAppointment | [TerminateAppointmentRequest](#producerflow-appointment-v1-TerminateAppointmentRequest) | [TerminateAppointmentResponse](#producerflow-appointment-v1-TerminateAppointmentResponse) | Terminates an existing appointment, permanently ending the relationship between the license holder and the carrier.
 
 Before calling this method, you must: 1. Ensure the appointment exists and is in APPOINTED status 2. Call ListTerminationReasons to get valid termination reasons for the license's state 3. Select an appropriate termination reason from the state-specific list
 
-The termination process works as follows: - The request is submitted to NIPR for processing - Once NIPR completes processing, the status becomes TERMINATED - If rejected by NIPR, the appointment remains in its current status
+Processing behavior varies based on the license state and carrier NIPR integration:
 
-Important considerations: - Termination is permanent and cannot be undone - Termination reasons must be valid for the specific state where the license is issued - Some terminations may incur fees (check GetTerminationFees first) - You will receive webhook notifications when the termination is processed by NIPR
+For NIPR-integrated carriers in non-registry states: - The request is submitted to NIPR for processing - Once NIPR completes processing, the status becomes TERMINATED - If rejected by NIPR, the appointment remains in its current status - You will receive webhook notifications when the termination is processed by NIPR
+
+For registry states or capacity carriers (carriers without NIPR integration): - The termination is processed automatically and immediately - Returns TERMINATED status immediately upon successful processing
+
+Important considerations: - Termination is permanent and cannot be undone - Termination reasons must be valid for the specific state where the license is issued - Some terminations may incur fees (check GetTerminationFees first)
 
 The response indicates whether the termination request was successfully submitted, not whether the actual termination was completed (since NIPR processes asynchronously). |
 | ListTerminationReasons | [ListTerminationReasonsRequest](#producerflow-appointment-v1-ListTerminationReasonsRequest) | [ListTerminationReasonsResponse](#producerflow-appointment-v1-ListTerminationReasonsResponse) | Lists the valid termination reasons for appointments in a specific state.
