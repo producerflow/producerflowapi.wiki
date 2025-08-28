@@ -1372,6 +1372,7 @@ Agency contains all information about the agency to be created
 | invoicing\_address | [Address](#producerflow-producer-v1-Address) |  | InvoicingAddress represents the invoicing address of the agency. |
 | tenant\_agency\_id | [string](#string) |  | TenantAgencyID represents the ID of the agency in the tenant. This is used to link the agency to the tenant. |
 | locations | [LocationInput](#producerflow-producer-v1-LocationInput) | repeated | Optional field that allows specifying multiple locations during agency creation. |
+| metadata\_questions | [string](#string) |  | MetadataQuestions contains custom metadata questions and answers for the agency. |
 
 <a name="producerflow-producer-v1-NewAgencyRequest-Agency-BankAccount"></a>
 
@@ -1561,6 +1562,7 @@ NewProducer represents the data needed to create a new producer in the system.
 | tenant\_id | [string](#string) |  | External tenant identifier for the producer. Used for integration with external systems. |
 | auto\_approve | [bool](#bool) |  | **Deprecated.** Indicates whether the producer should be automatically approved. This field is deprecated and should not be used in new code. |
 | location\_ids | [string](#string) | repeated | Optional list of location IDs to assign to the producer during creation. All locations must exist and belong to the specified agency. |
+| metadata\_questions | [string](#string) |  | MetadataQuestions contains custom metadata questions and answers for the producer. |
 
 <a name="producerflow-producer-v1-NewProducer-Address"></a>
 
