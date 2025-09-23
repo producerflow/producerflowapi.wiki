@@ -229,6 +229,10 @@
 
     *   [Producer.NIPR.ProducerRegulatoryInfo.RegulatoryActionsByStateEntry](#producerflow-producer-v1-Producer-NIPR-ProducerRegulatoryInfo-RegulatoryActionsByStateEntry)
 
+    *   [ProducerData](#producerflow-producer-v1-ProducerData)
+
+    *   [ProducerData.Address](#producerflow-producer-v1-ProducerData-Address)
+
     *   [RejectProducerRequest](#producerflow-producer-v1-RejectProducerRequest)
 
     *   [RejectProducerResponse](#producerflow-producer-v1-RejectProducerResponse)
@@ -1114,8 +1118,8 @@ CreateAgencyOnboardingURLResponse contains the generated URL for agency onboardi
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| agency\_id | [string](#string) | optional | Optional agency ID for which the producer will be onboarded |
-| npn | [string](#string) | optional | Optional NPN to pre-fill in the onboarding form |
+| agency\_id | [string](#string) |  | Agency ID for which the producer will be onboarded |
+| producer\_data | [ProducerData](#producerflow-producer-v1-ProducerData) |  | Optional producer data to pre-fill in the onboarding form |
 
 <a name="producerflow-producer-v1-CreateProducerOnboardingLinkResponse"></a>
 
@@ -1828,6 +1832,32 @@ RegulatoryAction represents a regulatory action taken against a producer.
 | ----- | ---- | ----- | ----------- |
 | key | [string](#string) |  |  |
 | value | [Producer.NIPR.ProducerRegulatoryInfo.RegulatoryAction](#producerflow-producer-v1-Producer-NIPR-ProducerRegulatoryInfo-RegulatoryAction) |  |  |
+
+<a name="producerflow-producer-v1-ProducerData"></a>
+
+### ProducerData
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| npn | [string](#string) | optional |  |
+| first\_name | [string](#string) | optional | First name of the producer |
+| last\_name | [string](#string) | optional | Last name of the producer |
+| middle\_name | [string](#string) | optional | Middle name of the producer |
+| email | [string](#string) | optional | Email address of the producer |
+| phone | [string](#string) | optional | Phone number of the producer |
+| mailing\_address | [ProducerData.Address](#producerflow-producer-v1-ProducerData-Address) |  | Mailing address of the producer |
+
+<a name="producerflow-producer-v1-ProducerData-Address"></a>
+
+### ProducerData.Address
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| street | [string](#string) |  |  |
+| city | [string](#string) |  |  |
+| state | [string](#string) |  |  |
+| zip | [string](#string) |  |  |
+| country | [string](#string) |  |  |
 
 <a name="producerflow-producer-v1-RejectProducerRequest"></a>
 
