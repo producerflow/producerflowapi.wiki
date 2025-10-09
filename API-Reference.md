@@ -101,6 +101,8 @@
 
     *   [Agency.Principal](#producerflow-producer-v1-Agency-Principal)
 
+    *   [AgencySummary](#producerflow-producer-v1-AgencySummary)
+
     *   [ApproveProducerRequest](#producerflow-producer-v1-ApproveProducerRequest)
 
     *   [ApproveProducerResponse](#producerflow-producer-v1-ApproveProducerResponse)
@@ -142,6 +144,10 @@
     *   [GetProducerRequest.ProducerNPNLookup](#producerflow-producer-v1-GetProducerRequest-ProducerNPNLookup)
 
     *   [GetProducerResponse](#producerflow-producer-v1-GetProducerResponse)
+
+    *   [ListAgenciesRequest](#producerflow-producer-v1-ListAgenciesRequest)
+
+    *   [ListAgenciesResponse](#producerflow-producer-v1-ListAgenciesResponse)
 
     *   [ListAgencyLocationsRequest](#producerflow-producer-v1-ListAgencyLocationsRequest)
 
@@ -206,6 +212,8 @@
     *   [NewProducersResponse](#producerflow-producer-v1-NewProducersResponse)
 
     *   [Organization](#producerflow-producer-v1-Organization)
+
+    *   [Pagination](#producerflow-producer-v1-Pagination)
 
     *   [Producer](#producerflow-producer-v1-Producer)
 
@@ -295,7 +303,11 @@
 
     *   [Agency.NIPR.License.LicenseStatus](#producerflow-producer-v1-Agency-NIPR-License-LicenseStatus)
 
+    *   [AgencyType](#producerflow-producer-v1-AgencyType)
+
     *   [EntityType](#producerflow-producer-v1-EntityType)
+
+    *   [NIPRSyncState](#producerflow-producer-v1-NIPRSyncState)
 
     *   [NewAgencyRequest.Agency.BankAccount.AccountType](#producerflow-producer-v1-NewAgencyRequest-Agency-BankAccount-AccountType)
 
@@ -1007,6 +1019,26 @@ The principal is usually the CEO or CFO of the agency.nThe principal is also kno
 | phone | [string](#string) |  | Phone number of the principal. Used for communication. |
 | address | [Agency.Address](#producerflow-producer-v1-Agency-Address) |  | Address of the principal. This may differ from the agency address. |
 
+<a name="producerflow-producer-v1-AgencySummary"></a>
+
+### AgencySummary
+
+AgencySummary contains a lightweight summary of an agency for list views.
+This message contains only the essential fields needed for displaying agencies in a list.
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| agency\_id | [string](#string) |  | Unique identifier for the agency. |
+| name | [string](#string) |  | Agency name. |
+| email | [string](#string) |  | Agency email address. |
+| phone | [string](#string) |  | Agency phone number. |
+| npn | [string](#string) |  | Agency NPN (National Producer Number). |
+| fein | [string](#string) |  | Agency FEIN (Federal Employer Identification Number). |
+| organization\_id | [string](#string) | optional | Organization ID that the agency belongs to. |
+| is\_tenant\_agency | [bool](#bool) |  | Whether this is an internal tenant agency. |
+| is\_sole\_proprietor | [bool](#bool) |  | Whether this is a sole proprietor. |
+| created\_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | When the agency was created. |
+
 <a name="producerflow-producer-v1-ApproveProducerRequest"></a>
 
 ### ApproveProducerRequest
@@ -1247,6 +1279,34 @@ GetProducerResponse contains the producer information retrieved by the GetProduc
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | producer | [Producer](#producerflow-producer-v1-Producer) |  | The complete producer information including personal details, agency association, and NIPR data. |
+
+<a name="producerflow-producer-v1-ListAgenciesRequest"></a>
+
+### ListAgenciesRequest
+
+ListAgenciesRequest requests a list of agencies associated with the tenant.
+Supports optional filtering and pagination parameters.
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| organization\_id | [string](#string) | optional | Optional. Filter agencies by organization ID. If provided, only agencies belonging to this organization will be returned. |
+| search\_query | [string](#string) | optional | Optional. Search query to filter agencies by name, NPN, or email. If provided, only agencies matching the search query will be returned. |
+| pagination | [Pagination](#producerflow-producer-v1-Pagination) |  | Optional. Pagination parameters. If not provided, defaults to page\_size=50. |
+| agency\_type | [AgencyType](#producerflow-producer-v1-AgencyType) | optional | Optional. Filter by agency type (internal vs external). If not provided, returns all agencies regardless of type. |
+| entity\_type | [EntityType](#producerflow-producer-v1-EntityType) | optional | Optional. Filter by entity type (sole proprietor vs agency). If not provided, returns all agencies regardless of entity type. |
+| nipr\_sync\_statuses | [NIPRSyncState](#producerflow-producer-v1-NIPRSyncState) | repeated | Optional. Filter by NIPR sync status. If not provided, returns all agencies regardless of sync status. |
+
+<a name="producerflow-producer-v1-ListAgenciesResponse"></a>
+
+### ListAgenciesResponse
+
+ListAgenciesResponse contains the list of agencies matching the filter criteria.
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| agencies | [AgencySummary](#producerflow-producer-v1-AgencySummary) | repeated | List of agency summaries matching the filter criteria. The agencies are ordered by creation date, most recent first. |
+| next\_page\_token | [string](#string) |  | A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| total\_count | [int32](#int32) |  | Total number of agencies matching the filter criteria. |
 
 <a name="producerflow-producer-v1-ListAgencyLocationsRequest"></a>
 
@@ -1661,6 +1721,17 @@ such as agency networks, aggregators, or other business hierarchies.
 | id | [string](#string) |  | Unique identifier for the organization. This is a UUID that can be used to reference the organization in other API calls. |
 | name | [string](#string) |  | Display name of the organization. This is the human-readable name that identifies the organization to users. |
 | external\_id | [string](#string) |  | External identifier for the organization. This is the identifier used by the tenant's system to identify the organization. |
+
+<a name="producerflow-producer-v1-Pagination"></a>
+
+### Pagination
+
+Pagination provides page token and page size for paginating list results.
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| page\_size | [int32](#int32) |  | The maximum number of items to return. The service may return fewer than this value. If unspecified, at most 50 items will be returned. The maximum value is 1000; values above 1000 will be rejected. |
+| page\_token | [string](#string) |  | A page token, received from a previous list call. Provide this to retrieve the subsequent page. When paginating, all other parameters must match the call that provided the page token. |
 
 <a name="producerflow-producer-v1-Producer"></a>
 
@@ -2171,6 +2242,18 @@ LicenseStatus defines the possible statuses of an insurance license.
 | LICENSE\_STATUS\_VALID | 2 | License is currently active. |
 | LICENSE\_STATUS\_NOT\_ACTIVE | 3 | The license exists but is not in an active state. This could be due to suspension, revocation, or other reasons. |
 
+<a name="producerflow-producer-v1-AgencyType"></a>
+
+### AgencyType
+
+AgencyType defines whether an agency is internal (tenant agency) or external.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| AGENCY\_TYPE\_UNSPECIFIED | 0 | Default unspecified value. Do not use. |
+| AGENCY\_TYPE\_INTERNAL | 1 | Internal agencies are the agencies that are tenant agencies. |
+| AGENCY\_TYPE\_EXTERNAL | 2 | External agencies are the agencies that are not tenant agencies. |
+
 <a name="producerflow-producer-v1-EntityType"></a>
 
 ### EntityType
@@ -2183,6 +2266,20 @@ EntityType defines the business entity type for an agency.
 | ENTITY\_TYPE\_SOLE\_PROPRIETOR | 1 | An individual producer operating as their own agency. For this type, an agency NPN is not allowed, and additional producers are not supported. |
 | ENTITY\_TYPE\_AGENCY | 2 | A standard insurance agency that can have multiple producers. For this type, either NPN or FEIN is required. |
 | ENTITY\_TYPE\_ASK\_DURING\_ONBOARDING | 3 | Ask during onboarding because the entity type is not known when the agency onboarding url is created. The UI will ask the user to select the entity type. |
+
+<a name="producerflow-producer-v1-NIPRSyncState"></a>
+
+### NIPRSyncState
+
+NIPRSyncState defines the synchronization state with the NIPR system.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| NIPR\_SYNC\_STATE\_UNSPECIFIED | 0 | Default unspecified value. Do not use. |
+| NIPR\_SYNC\_STATE\_ACTIVE | 1 | Synchronization is active and working properly. |
+| NIPR\_SYNC\_STATE\_FAILING | 2 | Synchronization is failing due to errors. |
+| NIPR\_SYNC\_STATE\_PENDING | 3 | Synchronization is pending and has not started yet. |
+| NIPR\_SYNC\_STATE\_DISABLED | 4 | Synchronization has been disabled. |
 
 <a name="producerflow-producer-v1-NewAgencyRequest-Agency-BankAccount-AccountType"></a>
 
@@ -2254,6 +2351,7 @@ RPCs for starting the onboarding agency process.
 Business rules: - Sole proprietors can't have an agency NPN or additional producers - Regular agencies must provide either an NPN or a FEIN
 
 If validation passes, it creates the agency, principal, and any producers. Returns the IDs of the created agency, principal, and producers. |
+| ListAgencies | [ListAgenciesRequest](#producerflow-producer-v1-ListAgenciesRequest) | [ListAgenciesResponse](#producerflow-producer-v1-ListAgenciesResponse) | ListAgencies returns a list of agencies associated with the tenant. Supports optional filtering by organization ID and search queries. |
 | ListOrganizations | [ListOrganizationsRequest](#producerflow-producer-v1-ListOrganizationsRequest) | [ListOrganizationsResponse](#producerflow-producer-v1-ListOrganizationsResponse) | ListOrganizations returns a list of organizations associated with the tenant. Organizations represent logical groupings or hierarchical structures within a tenant that can be used to organize agencies and producers. |
 | NewProducer | [NewProducerRequest](#producerflow-producer-v1-NewProducerRequest) | [NewProducerResponse](#producerflow-producer-v1-NewProducerResponse) | NewProducer creates a new producer and associates them with an existing agency. It validates the producer's information and checks that the email is unique. Returns the ID of the created producer. |
 | NewProducers | [NewProducersRequest](#producerflow-producer-v1-NewProducersRequest) | [NewProducersResponse](#producerflow-producer-v1-NewProducersResponse) | NewProducers creates multiple producers and associates them with the specified agency. It performs the same validations as NewProducer for each entry. Returns the IDs of all created producers. |
