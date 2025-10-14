@@ -1540,6 +1540,7 @@ The principal is usually the CEO or CFO of the agency.nThe principal is also kno
 | phone | [string](#string) |  | The phone number of the principal. |
 | npn | [string](#string) |  | The National Producer Number (NPN) of the principal. |
 | tenant\_id | [string](#string) |  |  |
+| sync\_with\_nipr | [bool](#bool) | optional | Optional. Controls whether the principal should be validated and synced with NIPR. If set to false, the principal's NPN will not be validated against NIPR and the principal will not be synced with NIPR. Defaults to true if not specified. |
 
 <a name="producerflow-producer-v1-NewAgencyResponse"></a>
 
