@@ -185,6 +185,8 @@
 
     *   [NewAgencyRequest.Agency.EOInfo](#producerflow-producer-v1-NewAgencyRequest-Agency-EOInfo)
 
+    *   [NewAgencyRequest.Agency.MetadataQuestionsEntry](#producerflow-producer-v1-NewAgencyRequest-Agency-MetadataQuestionsEntry)
+
     *   [NewAgencyRequest.Agency.PointOfContact](#producerflow-producer-v1-NewAgencyRequest-Agency-PointOfContact)
 
     *   [NewAgencyRequest.Agency.Principal](#producerflow-producer-v1-NewAgencyRequest-Agency-Principal)
@@ -207,6 +209,8 @@
 
     *   [NewProducer.Address](#producerflow-producer-v1-NewProducer-Address)
 
+    *   [NewProducer.MetadataQuestionsEntry](#producerflow-producer-v1-NewProducer-MetadataQuestionsEntry)
+
     *   [NewProducerRequest](#producerflow-producer-v1-NewProducerRequest)
 
     *   [NewProducerResponse](#producerflow-producer-v1-NewProducerResponse)
@@ -224,6 +228,8 @@
     *   [Producer.Address](#producerflow-producer-v1-Producer-Address)
 
     *   [Producer.Agency](#producerflow-producer-v1-Producer-Agency)
+
+    *   [Producer.MetadataQuestionsEntry](#producerflow-producer-v1-Producer-MetadataQuestionsEntry)
 
     *   [Producer.NIPR](#producerflow-producer-v1-Producer-NIPR)
 
@@ -1439,7 +1445,7 @@ Agency contains all information about the agency to be created
 | invoicing\_address | [Address](#producerflow-producer-v1-Address) |  | InvoicingAddress represents the invoicing address of the agency. |
 | tenant\_agency\_id | [string](#string) |  | TenantAgencyID represents the ID of the agency in the tenant. This is used to link the agency to the tenant. |
 | locations | [LocationInput](#producerflow-producer-v1-LocationInput) | repeated | Optional field that allows specifying multiple locations during agency creation. |
-| metadata\_questions | [string](#string) |  | MetadataQuestions contains custom metadata questions and answers for the agency. |
+| metadata\_questions | [NewAgencyRequest.Agency.MetadataQuestionsEntry](#producerflow-producer-v1-NewAgencyRequest-Agency-MetadataQuestionsEntry) | repeated | MetadataQuestions contains custom metadata questions and answers for the agency. The map key is the question identifier/text, and the value is the answer provided. |
 
 <a name="producerflow-producer-v1-NewAgencyRequest-Agency-BankAccount"></a>
 
@@ -1489,6 +1495,15 @@ EOInfo contains Errors & Omissions insurance information
 | coverage\_amount | [string](#string) |  | Amount of coverage provided by the E\&O policy (aggregate limit) |
 | effective\_date | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | Date when the E\&O coverage will become effective |
 | per\_occurrence | [string](#string) |  | Per occurrence limit for the E\&O policy |
+
+<a name="producerflow-producer-v1-NewAgencyRequest-Agency-MetadataQuestionsEntry"></a>
+
+### NewAgencyRequest.Agency.MetadataQuestionsEntry
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [string](#string) |  |  |
 
 <a name="producerflow-producer-v1-NewAgencyRequest-Agency-PointOfContact"></a>
 
@@ -1629,7 +1644,7 @@ NewProducer represents the data needed to create a new producer in the system.
 | mailing\_address | [NewProducer.Address](#producerflow-producer-v1-NewProducer-Address) |  | Mailing address of the producer. This is where correspondence will be sent. |
 | tenant\_id | [string](#string) |  | Optional. External identifier for the producer in the tenant's system. This field allows tenants to maintain a reference to their own internal ID for this producer, enabling bi-directional synchronization between ProducerFlow and the tenant's system. Usage: Provide this when you have an existing identifier for the producer in your system. Omit if you don't need to track a reference to your internal system. This is independent of ProducerFlow's internal IDs and the authentication tenant context. Can be used with SetExternalID RPC to update this value after creation. Common use cases: Linking to an existing CRM or AMS system producer ID. Maintaining synchronization with legacy systems. Enabling lookups from external systems back to ProducerFlow. Format: Any string identifier that is meaningful in your system (e.g., "PROD-12345", "uuid"). Validation: Maximum length of 255 characters. |
 | location\_ids | [string](#string) | repeated | Optional list of location IDs to assign to the producer during creation. All locations must exist and belong to the specified agency. |
-| metadata\_questions | [string](#string) |  | MetadataQuestions contains custom metadata questions and answers for the producer. |
+| metadata\_questions | [NewProducer.MetadataQuestionsEntry](#producerflow-producer-v1-NewProducer-MetadataQuestionsEntry) | repeated | MetadataQuestions contains custom metadata questions and answers for the producer. The map key is the question identifier/text, and the value is the answer provided. |
 
 <a name="producerflow-producer-v1-NewProducer-Address"></a>
 
@@ -1643,6 +1658,15 @@ Address represents a mailing address for the producer.
 | city | [string](#string) |  | City of the producer. Required and must be non-empty. |
 | state | [string](#string) |  | State of the producer. Required and must be a 2-letter state code. |
 | zip | [string](#string) |  | Zip code of the producer. Required and must be between 1 and 10 characters. |
+
+<a name="producerflow-producer-v1-NewProducer-MetadataQuestionsEntry"></a>
+
+### NewProducer.MetadataQuestionsEntry
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [string](#string) |  |  |
 
 <a name="producerflow-producer-v1-NewProducerRequest"></a>
 
@@ -1739,6 +1763,7 @@ Internal ID of the producer.
 | requested\_appointments | [string](#string) | repeated | The list of requested appointments for the producer. |
 | address | [Producer.Address](#producerflow-producer-v1-Producer-Address) |  | Address of the producer. |
 | locations | [Location](#producerflow-producer-v1-Location) | repeated | Locations assigned to this producer. |
+| metadata\_questions | [Producer.MetadataQuestionsEntry](#producerflow-producer-v1-Producer-MetadataQuestionsEntry) | repeated | MetadataQuestions contains custom metadata questions and answers for the producer. This field stores tenant-specific questions that need to be asked during producer onboarding. The map key is the question identifier/text, and the value is the answer provided. |
 
 <a name="producerflow-producer-v1-Producer-Address"></a>
 
@@ -1763,6 +1788,15 @@ Agency contains basic information about the agency this producer is associated w
 | ----- | ---- | ----- | ----------- |
 | agency\_id | [string](#string) |  | Unique identifier for the associated agency. |
 | name | [string](#string) |  | Name of the associated agency. |
+
+<a name="producerflow-producer-v1-Producer-MetadataQuestionsEntry"></a>
+
+### Producer.MetadataQuestionsEntry
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [string](#string) |  |  |
 
 <a name="producerflow-producer-v1-Producer-NIPR"></a>
 
