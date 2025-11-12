@@ -366,6 +366,7 @@ Represents an appointment for a license.
 | updated\_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | Timestamp of the last update to the appointment. |
 | operational\_status | [AppointmentOperationalStatus](#producerflow-appointment-v1-AppointmentOperationalStatus) |  | Operational status information for the appointment. This field provides insight into the current operational health and any risk factors that may affect the appointment. |
 | cocode | [string](#string) |  | The NAIC cocode of the carrier. |
+| parent\_appointment\_id | [string](#string) |  | The id of the parent appointment, if this is a synthetic appointment. It should be empty for non-synthetic appointments. |
 
 <a name="producerflow-appointment-v1-AppointmentOperationalStatus"></a>
 
@@ -584,6 +585,7 @@ Type of appointment.
 | APPOINTMENT\_TYPE\_REGISTRY | 1 |  |
 | APPOINTMENT\_TYPE\_UP\_FRONT | 2 |  |
 | APPOINTMENT\_TYPE\_JUST\_IN\_TIME | 3 |  |
+| APPOINTMENT\_TYPE\_SYNTHETIC | 4 | Synthetic appointments are programmatically created for individual producers in states where only agency-level appointments are permitted (CA, DC, HI, KY, LA, MA, MT, UT, WA). They are automatically created when an agency appointment is approved and inherit properties from the parent agency appointment. The parent\_appointment\_id field links to the parent agency appointment. Synthetic appointments do not require separate regulatory approval and are terminated when the parent appointment is terminated. |
 
 <a name="producerflow-appointment-v1-OperationalStatus"></a>
 
