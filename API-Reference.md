@@ -739,6 +739,7 @@ Used for mailing, physical, and invoicing addresses throughout the API.
 | state | [string](#string) |  | State of the address |
 | zip | [string](#string) |  | Zip code of the address |
 | county | [string](#string) |  | County of the address |
+| street\_line\_2 | [string](#string) | optional | Optional second line of street address (apt, suite, unit, etc.) |
 
 <a name="producerflow-producer-v1-Agency"></a>
 
